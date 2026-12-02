@@ -1,0 +1,201 @@
+
+/* =========================================
+   ACADEMIA FÊNIX
+   RESPONSIVIDADE GERAL
+========================================= */
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .cabecalho {
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .cabecalho nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}
+
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* CABEÇALHO */
+
+    .cabecalho {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 12px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 12px;
+    }
+
+    .cabecalho .logo {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .cabecalho .logo img {
+        width: 130px;
+        height: 65px;
+        object-fit: contain;
+    }
+
+    .cabecalho nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .cabecalho nav a {
+        font-size: 13px;
+        padding: 5px 0;
+    }
+
+
+    /* TÍTULOS */
+
+    h1 {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    h2 {
+        font-size: clamp(24px, 7vw, 34px);
+    }
+
+    h3 {
+        font-size: clamp(19px, 5vw, 25px);
+    }
+
+
+    /* FORMULÁRIOS */
+
+    form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+
+    /* BOTÕES */
+
+    button {
+        min-height: 44px;
+    }
+
+
+    /* RODAPÉ */
+
+    footer {
+        width: 100%;
+        padding: 30px 6%;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .cabecalho {
+        padding: 12px 8px;
+    }
+
+    .cabecalho .logo img {
+        width: 115px;
+        height: 60px;
+    }
+
+    .cabecalho nav {
+        gap: 8px 12px;
+    }
+
+    .cabecalho nav a {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+

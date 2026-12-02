@@ -1,0 +1,693 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+    --preto: #0b0b0b;
+    --cinza-escuro: #171717;
+    --vermelho: #e31b23;
+    --vermelho-claro: #ff3038;
+    --branco: #ffffff;
+    --cinza: #b8b8b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+::selection {
+    background: var(--vermelho);
+    color: white;
+}
+
+
+/* ========================================
+   2. CABEÇALHO
+======================================== */
+
+.cabecalho {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #101010;
+    border-bottom: 2px solid var(--vermelho);
+}
+
+.cabecalho .logo img {
+    width: 180px;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.cabecalho .logo img:hover {
+    transform: scale(1.05);
+}
+
+.cabecalho nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.cabecalho nav a {
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cabecalho nav a:hover {
+    color: var(--vermelho);
+}
+
+
+/* ========================================
+   3. FUNDO DA PÁGINA
+======================================== */
+
+.pagina-matricula {
+    min-height: 750px;
+    padding: 80px 8%;
+
+    background:
+        radial-gradient(
+            circle at 15% 45%,
+            rgba(227, 27, 35, 0.12),
+            transparent 35%
+        ),
+        #0b0b0b;
+}
+
+
+/* ========================================
+   4. ESTRUTURA PRINCIPAL
+======================================== */
+
+.matricula-layout {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 65px;
+}
+
+
+/* ========================================
+   5. APRESENTAÇÃO
+======================================== */
+
+.matricula-apresentacao {
+    padding: 20px 0;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--vermelho-claro);
+
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    margin-bottom: 25px;
+}
+
+.matricula-apresentacao h1 {
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.matricula-apresentacao h1 strong {
+    display: block;
+    color: var(--vermelho);
+}
+
+.texto-apresentacao {
+    max-width: 440px;
+    margin-top: 25px;
+
+    color: var(--cinza);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.linha-vermelha {
+    width: 75px;
+    height: 5px;
+    margin: 35px 0;
+
+    background: var(--vermelho);
+}
+
+
+/* ========================================
+   6. VANTAGENS
+======================================== */
+
+.vantagens {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.vantagem {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.numero {
+    min-width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #241012;
+    border: 1px solid var(--vermelho);
+
+    color: var(--vermelho-claro);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.vantagem h3 {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.vantagem p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.frase-final {
+    margin-top: 45px;
+
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.frase-final span {
+    color: var(--vermelho);
+}
+
+
+/* ========================================
+   7. CARD DO FORMULÁRIO
+======================================== */
+
+.formulario-card {
+    padding: 40px;
+
+    background: linear-gradient(
+        145deg,
+        #1c1c1c,
+        #111111
+    );
+
+    border: 1px solid #303030;
+    border-top: 3px solid var(--vermelho);
+
+    border-radius: 8px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ========================================
+   8. CABEÇALHO DO FORMULÁRIO
+======================================== */
+
+.formulario-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+.subtitulo {
+    color: var(--vermelho);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.formulario-cabecalho h2 {
+    margin-top: 7px;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.formulario-cabecalho p {
+    margin-top: 5px;
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.icone-matricula {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--vermelho);
+    border-radius: 6px;
+
+    font-size: 30px;
+    font-weight: 900;
+}
+
+
+/* ========================================
+   9. CAMPOS DO FORMULÁRIO
+======================================== */
+
+.titulo-campo {
+    margin-bottom: 20px;
+
+    color: var(--branco);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo label {
+    color: #e6e6e6;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+
+    background: #101010;
+    color: white;
+
+    border: 1px solid #353535;
+    border-radius: 4px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.campo input::placeholder {
+    color: #777;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 2px rgba(227, 27, 35, 0.12);
+}
+
+.campo-completo {
+    margin-bottom: 20px;
+}
+
+.grupo-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+
+    margin-bottom: 20px;
+}
+
+#nascimento::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+
+/* ========================================
+   10. DIVISOR
+======================================== */
+
+.divisor {
+    width: 100%;
+    height: 1px;
+    margin: 30px 0;
+
+    background: #353535;
+}
+
+
+/* ========================================
+   11. PLANO SELECIONADO
+======================================== */
+
+.plano-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px;
+    margin-bottom: 25px;
+
+    background: #240e10;
+    border: 1px solid rgba(227, 27, 35, 0.5);
+    border-left: 4px solid var(--vermelho);
+
+    border-radius: 4px;
+}
+
+.plano-legenda {
+    color: var(--vermelho-claro);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.plano-card h3 {
+    margin: 8px 0 4px;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.plano-card p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.plano-icone {
+    color: var(--vermelho);
+    font-size: 32px;
+}
+
+
+/* ========================================
+   12. BOTÃO
+======================================== */
+
+.botao-enviar {
+    width: 100%;
+    min-height: 55px;
+    padding: 15px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--vermelho);
+    border: 2px solid var(--vermelho);
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.botao-enviar span {
+    font-size: 22px;
+}
+
+.botao-enviar:hover {
+    background: var(--vermelho-claro);
+    border-color: var(--vermelho-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(227, 27, 35, 0.25);
+}
+
+.mensagem-privacidade {
+    margin-top: 16px;
+
+    color: #888;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   13. RODAPÉ
+======================================== */
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+
+    background-color: #080808;
+    border-top: 1px solid #292929;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    margin-top: 8px;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   14. TABLETS
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .pagina-matricula {
+        padding: 60px 5%;
+    }
+
+    .matricula-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 750px;
+    }
+
+    .matricula-apresentacao {
+        text-align: center;
+    }
+
+    .texto-apresentacao {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .linha-vermelha {
+        margin: 25px auto;
+    }
+
+    .vantagens {
+        max-width: 420px;
+        margin: auto;
+        text-align: left;
+    }
+
+    .frase-final {
+        margin-top: 30px;
+    }
+
+}
+
+
+/* ========================================
+   15. CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        padding: 15px 6%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cabecalho nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .cabecalho nav a {
+        font-size: 12px;
+    }
+
+    .pagina-matricula {
+        padding: 45px 5%;
+    }
+
+    .matricula-apresentacao h1 {
+        font-size: 39px;
+    }
+
+    .texto-apresentacao {
+        font-size: 14px;
+    }
+
+    .formulario-card {
+        padding: 25px 18px;
+    }
+
+    .formulario-cabecalho h2 {
+        font-size: 23px;
+    }
+
+    .grupo-campos {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .plano-card {
+        padding: 18px;
+    }
+
+    .rodape {
+        padding: 30px 6%;
+    }
+
+}
+
+
+/* ========================================
+   16. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* HEADER FIXO COM ANIMAÇÃO */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: rgba(16, 16, 16, 0.96);
+    backdrop-filter: blur(10px);
+
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+header:hover {
+    background-color: #101010;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+header .logo img,
+nav a {
+    transition: all 0.3s ease;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 115px;
+    padding: 10px 8%;
+    gap: 30px;
+    background-color: #101010;
+    border-bottom: 2px solid var(--vermelho);
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+header .logo img {
+    width: 180px;
+    height: 545px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+header .logo img:hover {
+    transform: scale(1.08);
+}
+
+header nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+header nav a {
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--branco);
+}
+

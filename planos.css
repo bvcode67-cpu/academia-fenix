@@ -1,0 +1,851 @@
+
+/* ========================================
+   ACADEMIA FÊNIX - PLANOS
+======================================== */
+
+:root {
+    --preto: #0b0b0b;
+    --cinza-escuro: #171717;
+    --vermelho: #e31b23;
+    --vermelho-claro: #ff3038;
+    --branco: #ffffff;
+    --cinza: #b8b8b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--preto);
+    color: var(--branco);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background-color: var(--vermelho);
+    color: var(--branco);
+}
+
+
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    height: 100px;
+    padding: 20px 8%;
+    gap: 30px;
+
+    background-color: #101010;
+    border-bottom: 2px solid var(--vermelho);
+}
+
+header h2 {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+header h2 span {
+    display: block;
+    color: var(--branco);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: var(--branco);
+}
+
+/* LOGO */
+
+header .logo {
+    display: flex;
+    align-items: center;
+}
+
+header .logo img {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+header .logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   HERO - APRESENTAÇÃO
+======================================== */
+
+.hero {
+    min-height: 480px;
+    padding: 90px 10%;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 50%,
+            rgba(227, 27, 35, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #0b0b0b 45%,
+            #1a0809 100%
+        );
+}
+
+.hero-conteudo {
+    max-width: 750px;
+    animation: aparecer 1s ease both;
+}
+
+.etiqueta {
+    display: block;
+    color: var(--vermelho-claro);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 80px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--vermelho);
+}
+
+.hero-conteudo > p {
+    max-width: 520px;
+    margin-top: 25px;
+    color: var(--cinza);
+    font-size: 17px;
+}
+
+.hero-decoracao {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1;
+}
+
+.hero-letra {
+    font-size: 350px;
+    font-weight: 900;
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(227, 27, 35, 0.18);
+    animation: pulsar 4s ease-in-out infinite;
+}
+
+.hero-rodape {
+    position: absolute;
+    bottom: 20px;
+    left: 10%;
+
+    display: flex;
+    gap: 25px;
+
+    color: var(--cinza);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+
+/* ========================================
+   BOTÕES DOS CARDS
+======================================== */
+
+.card-plano > .btn-plano {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: auto;
+    padding: 14px 10px;
+
+    background-color: var(--vermelho);
+    color: var(--branco);
+
+    border: 2px solid var(--vermelho);
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Seta do botão */
+.card-plano > .btn-plano::after {
+    content: "→";
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.card-plano > .btn-plano:hover {
+    background-color: transparent;
+    color: var(--vermelho-claro);
+
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(227, 27, 35, 0.2);
+}
+
+/* Animação da seta */
+.card-plano > .btn-plano:hover::after {
+    transform: translateX(5px);
+}
+
+
+/* ========================================
+   SEÇÃO DOS PLANOS
+======================================== */
+
+.secao-planos {
+    padding: 100px 8%;
+    background-color: #101010;
+}
+
+.secao-titulo {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.secao-titulo h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.secao-titulo h2 span {
+    color: var(--vermelho);
+}
+
+.secao-titulo h2::after {
+    content: "";
+    display: block;
+
+    width: 75px;
+    height: 5px;
+    margin: 18px auto 0;
+
+    background-color: var(--vermelho);
+}
+
+.secao-titulo p {
+    margin-top: 20px;
+    color: var(--cinza);
+    font-size: 15px;
+}
+
+/* ========================================
+   CARDS DOS PLANOS
+======================================== */
+
+.grade-planos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* CARTÕES */
+
+.card-plano {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: calc(25% - 15px);
+    min-width: 220px;
+    min-height: 490px;
+
+    padding: 30px;
+
+    background: linear-gradient(145deg, #202020, #121212);
+
+    border: 1px solid #333;
+    border-bottom: 3px solid var(--vermelho);
+    border-radius: 6px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation: aparecer 0.8s ease both;
+}
+
+.card-plano:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card-plano:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card-plano:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.card-plano:hover {
+    transform: translateY(-6px);
+    border-color: var(--vermelho);
+    box-shadow: 0 12px 25px rgba(227, 27, 35, 0.12);
+}
+
+/* PLANO EM DESTAQUE */
+
+.card-destaque {
+    border: 2px solid var(--vermelho);
+    border-bottom: 4px solid var(--vermelho);
+}
+
+.selo {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 5px 14px;
+
+    background-color: var(--vermelho);
+    color: var(--branco);
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* INFORMAÇÕES DO PLANO */
+
+.plano-numero {
+    color: var(--vermelho-claro);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.plano-icone {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 22px 0;
+
+    border: 1px solid var(--vermelho);
+    border-radius: 4px;
+
+    color: var(--vermelho);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.card-topo h3 {
+    margin-bottom: 10px;
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.plano-descricao {
+    color: var(--cinza);
+    font-size: 13px;
+    min-height: 45px;
+}
+
+/* PREÇOS */
+
+.preco {
+    margin: 25px 0;
+    padding: 20px 0;
+
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.preco-legenda {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--cinza);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.preco > div {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.moeda {
+    color: var(--vermelho);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.preco strong {
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.preco small {
+    color: var(--cinza);
+    font-size: 10px;
+}
+
+/* BENEFÍCIOS */
+
+.beneficios {
+    list-style: none;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.beneficios li {
+    margin-bottom: 13px;
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.beneficios li span {
+    margin-right: 8px;
+    color: var(--vermelho);
+    font-weight: 900;
+}
+
+.beneficios .indisponivel {
+    color: #666;
+}
+
+.beneficios .indisponivel span {
+    color: #666;
+}
+
+/* BOTÕES DOS CARDS */
+
+.card-plano > .botao {
+    display: block;
+    width: 100%;
+
+    margin-top: auto;
+    padding: 13px 8px;
+
+    text-align: center;
+}
+
+.aviso-precos {
+    margin-top: 30px;
+    color: var(--cinza);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ========================================
+   CHAMADA FINAL
+======================================== */
+
+.chamada {
+    padding: 90px 8%;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 50%,
+            rgba(227, 27, 35, 0.18),
+            transparent 55%
+        ),
+        #0b0b0b;
+}
+
+.chamada h2 {
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.chamada h2 span {
+    color: var(--vermelho);
+}
+
+.chamada p {
+    margin-top: 20px;
+    color: var(--cinza);
+    font-size: 15px;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+
+    background-color: #080808;
+    border-top: 1px solid #292929;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    margin-top: 8px;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+/* ========================================
+   ANIMAÇÕES
+======================================== */
+
+/* Header entrando de cima */
+header {
+    animation: entradaHeader 0.7s ease-out both;
+}
+
+/* Título e descrição */
+.secao-titulo {
+    animation: entradaTitulo 0.9s ease-out 0.2s both;
+}
+
+/* Cards entrando em sequência */
+.card-plano {
+    opacity: 0;
+    animation: entradaCard 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-plano:nth-child(1) {
+    animation-delay: 0.35s;
+}
+
+.card-plano:nth-child(2) {
+    animation-delay: 0.50s;
+}
+
+.card-plano:nth-child(3) {
+    animation-delay: 0.65s;
+}
+
+.card-plano:nth-child(4) {
+    animation-delay: 0.80s;
+}
+
+/* Animações */
+@keyframes entradaHeader {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes entradaTitulo {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes entradaCard {
+    from {
+        opacity: 0;
+        transform: translateY(55px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+
+/* ========================================
+   RESPONSIVIDADE - TABLETS
+======================================== */
+
+@media (max-width: 1100px) {
+    .grade-planos {
+        gap: 25px;
+    }
+
+    .card-plano {
+        width: calc(50% - 15px);
+    }
+
+    .hero-decoracao {
+        right: 0;
+        opacity: 0.6;
+    }
+}
+
+@media (max-width: 900px) {
+    header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .secao-planos {
+        padding: 75px 5%;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+    header {
+        height: auto;
+        min-height: 100px;
+        padding: 20px 6%;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 12px 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 75px 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 12vw, 65px);
+        letter-spacing: -2px;
+    }
+
+    .hero-conteudo > p {
+        font-size: 15px;
+    }
+
+    .hero-decoracao {
+        right: -120px;
+        opacity: 0.3;
+    }
+
+    .hero-letra {
+        font-size: 280px;
+    }
+
+    .hero-rodape {
+        left: 7%;
+        gap: 15px;
+        font-size: 9px;
+    }
+
+    .secao-planos {
+        padding: 65px 6%;
+    }
+
+    .secao-titulo h2 {
+        font-size: 32px;
+    }
+
+    .grade-planos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-plano {
+        width: 100%;
+        max-width: 420px;
+        min-height: 460px;
+        padding: 25px;
+    }
+
+    .chamada {
+        padding: 65px 6%;
+    }
+
+    .chamada h2 {
+        font-size: 34px;
+    }
+
+    footer {
+        padding: 30px 6%;
+    }
+}
+
+.hero .botao.botao-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin-top: 25px;
+    padding: 13px 20px;
+
+    background: var(--vermelho);
+    color: var(--branco);
+
+    border: 1px solid var(--vermelho);
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    transition: all 0.25s ease;
+}
+
+.hero .botao.botao-principal span {
+    font-size: 16px;
+    transition: transform 0.25s ease;
+}
+
+.hero .botao.botao-principal:hover {
+    background: var(--vermelho-claro);
+    border-color: var(--vermelho-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(227, 27, 35, 0.18);
+}
+
+.hero .botao.botao-principal:hover span {
+    transform: translateY(3px);
+}
+
+
+.chamada .botao.botao-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 28px;
+    padding: 13px 24px;
+
+    background: var(--vermelho);
+    color: var(--branco);
+
+    border: 1px solid var(--vermelho);
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.chamada .botao.botao-principal:hover {
+    background: transparent;
+    color: var(--vermelho-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(227, 27, 35, 0.18);
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid var(--branco);
+    outline-offset: 4px;
+}
+

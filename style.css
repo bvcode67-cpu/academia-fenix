@@ -1,0 +1,738 @@
+:root {
+    --preto: #0b0b0b;
+    --cinza-escuro: #171717;
+    --vermelho: #e31b23;
+    --vermelho-claro: #ff3038;
+    --branco: #ffffff;
+    --cinza: #b8b8b8;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--preto);
+    color: var(--branco);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+span {
+    color: var(--vermelho);
+}
+
+::selection{
+    background-color: var(--vermelho);
+    color: var(--branco);
+}
+
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100px;
+    padding: 20px 8%;
+    gap: 30px;
+    background-color: #101010;
+    border-bottom: 2px solid var(--vermelho);
+}
+header h2{
+    font-size: 27px;
+    font-weight:900px ;
+    letter-spacing: 2px;
+}
+header h2 span{
+
+display: block;
+color:var(--branco) ;
+font: size 11px; ;
+letter-spacing: 2px;
+}
+
+
+header .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+header .logo img {
+    width: 180px;
+    height: 545px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+header .logo img:hover {
+    transform: scale(1.08);
+}
+
+
+nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+nav a{
+    text-decoration: none;
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover{
+    color: var(--branco);
+}
+
+#inicio {
+    min-height: 600px;
+    padding: 100px 10%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 50%,
+            rgba(227, 27, 35, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #0b0b0b 45%,
+            #1a0809 100%
+        );
+}
+
+
+#inicio::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 350px;
+    height: 350px;
+    right: -100px;
+    top: 100px;
+
+    border: 45px solid rgba(227, 27, 35, 0.12);
+    border-radius: 50%;
+
+    animation: pulsar 4s ease-in-out infinite;
+}
+
+#inicio > p:first-child {
+    color: var(--vermelho-claro);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+
+    animation: aparecer 0.8s ease both;
+}
+
+
+#inicio h1 {
+    max-width: 850px;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -3;
+
+    animation: aparecer 1s ease both;
+}
+
+#inicio h1 span {
+    display: block;
+    color: var(--vermelho);
+    text-shadow: 0 0 35px rgba(227, 27, 35, 0.2);
+}
+
+#inicio > p:nth-of-type(2){
+    max-width: 520px;
+    margin-top: 25px;
+    color: var(--cinza);
+    font-size: 17px;
+
+    animation: aparecer 1.2s both;
+}
+
+/* BOTÕES */
+
+#inicio > a {
+    display: inline-block;
+    margin-top: 25px;
+    margin-right: 12px;
+    padding: 15px 23x;
+
+    border: 2px solid var(--vermelho);
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    transition: 
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#inicio > a:first-of-type{
+    background-color: var(--cinza-escuro);
+    color: var(--branco);
+}
+
+#inicio > a:hover {
+    background-color: var(--vermelho-claro);
+    color: var(--branco);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(227, 27, 35, 0.3);
+}
+
+#inicio > a:focus-visible,
+nav a:focus-visible,
+article a:focus-visible {
+    outline: 3px solid var(--branco);
+    outline-offset: 4px;
+}
+
+/* DESTAQUES */
+
+#destaques {
+    padding: 100px 8%;
+    background-color: #101010;
+
+}
+
+#destaques > h2 {
+    margin-bottom: 45px;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+#destaques > h2::after {
+    content: "";
+    display: block;
+
+    width: 75px;
+    height: 5px;
+    margin-top: 18px;
+
+    background-color: var(--vermelho);
+}
+
+/* CARDS */
+
+
+/* CARTÕES DA PÁGINA INICIAL */
+#destaques article {
+    display: inline-block;
+    vertical-align: top;
+    box-sizing: border-box;
+
+    width: calc(33.333% - 17px);
+    min-height: 260px;
+    margin-right: 15px;
+    margin-bottom: 20px;
+    padding: 30px;
+
+    background: linear-gradient(145deg, #202020, #121212);
+    border: 1px solid #333;
+    border-bottom: 3px solid var(--vermelho);
+    border-radius: 6px;
+
+    text-align: left;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#destaques article:last-child {
+    margin-right: 0;
+}
+
+#destaques article:hover {
+    transform: translateY(-6px);
+    border-color: var(--vermelho);
+    box-shadow: 0 12px 25px rgba(227, 27, 35, 0.12);
+}
+
+#destaques article h2,
+#destaques article h3 {
+    margin-bottom: 15px;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+#destaques article p {
+    margin-bottom: 25px;
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#destaques article a {
+    display: inline-block;
+    padding: 10px 0;
+
+    color: var(--vermelho-claro);
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+#destaques article a:hover {
+    color: var(--branco);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    #destaques article {
+        width: calc(50% - 12px);
+        margin-right: 15px;
+    }
+
+    #destaques article:nth-child(2n) {
+        margin-right: 0;
+    }
+
+    #destaques article:last-child {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    #destaques article,
+    #destaques article:nth-child(2n),
+    #destaques article:last-child {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+/* RODAPE */
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+
+    background-color: #080808;
+    border-top: 1px solid #292929;
+
+}
+
+footer h2{
+    margin-bottom: 10px;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    margin-top: 8px;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+
+
+/* ANIMAÇÕES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   10. RESPONSIVIDADE PARA TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+    header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    #destaques {
+        padding: 75px 5%;
+    }
+
+    #destaques article {
+        width: calc(50% - 12px);
+    }
+
+    #destaques article:nth-of-type(2) {
+        margin-right: 0;
+    }
+}
+
+
+/* ========================================
+   11. RESPONSIVIDADE PARA CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 6%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 12px 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    #inicio {
+        min-height: 520px;
+        padding: 75px 7%;
+    }
+
+    #inicio h1 {
+        font-size: clamp(42px, 12vw, 65px);
+        letter-spacing: -2px;
+    }
+
+    #inicio > p:first-child {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    #inicio > p:nth-of-type(2) {
+        font-size: 15px;
+    }
+
+    #inicio > a {
+        display: block;
+        width: fit-content;
+        margin-right: 0;
+        padding: 14px 17px;
+    }
+
+    #destaques {
+        padding: 65px 6%;
+    }
+
+    #destaques > h2 {
+        font-size: 32px;
+    }
+
+    #destaques article {
+        display: block;
+        width: 100%;
+        min-height: auto;
+        margin-right: 0;
+        padding: 25px;
+    }
+
+    #contato {
+        padding: 65px 6%;
+    }
+
+    #contato h2 {
+        font-size: 32px;
+    }
+
+    footer {
+        padding: 30px 6%;
+    }
+}
+
+
+/* ========================================
+   12. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE - PÁGINA INICIAL
+======================================== */
+
+/* TABLETS */
+@media (max-width: 900px) {
+
+    #inicio {
+        min-height: 550px;
+        padding: 80px 7%;
+    }
+
+    #inicio h1 {
+        font-size: clamp(48px, 8vw, 75px);
+    }
+
+    #destaques {
+        padding: 75px 6%;
+    }
+
+    #destaques article {
+        min-height: 240px;
+        padding: 25px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    #inicio {
+        min-height: auto;
+        padding: 75px 7% 65px;
+        align-items: flex-start;
+    }
+
+    #inicio::before {
+        width: 220px;
+        height: 220px;
+        border-width: 25px;
+        right: -100px;
+        top: 80px;
+    }
+
+    #inicio > p:first-child {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    #inicio h1 {
+        width: 100%;
+        font-size: clamp(38px, 11vw, 58px);
+        line-height: 1.05;
+        letter-spacing: -2px;
+    }
+
+    #inicio h1 span {
+        display: block;
+    }
+
+    #inicio > p:nth-of-type(2) {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-top: 22px;
+    }
+
+    /* BOTÕES */
+
+    #inicio > a {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        padding: 14px 12px;
+        margin: 20px 0 0;
+        text-align: center;
+        font-size: 11px;
+    }
+
+    /* DESTAQUES */
+
+    #destaques {
+        padding: 60px 6%;
+    }
+
+    #destaques > h2 {
+        font-size: 29px;
+        margin-bottom: 35px;
+    }
+
+    #destaques article {
+        display: block;
+        width: 100%;
+        min-height: auto;
+        margin: 0 0 20px;
+        padding: 25px 22px;
+    }
+
+    #destaques article h2,
+    #destaques article h3 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    #destaques article p {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    #destaques article a {
+        font-size: 12px;
+        padding: 10px 0;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+        padding: 30px 6%;
+    }
+
+    footer h2 {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    footer p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 360px) {
+
+    #inicio {
+        padding: 60px 6%;
+    }
+
+    #inicio h1 {
+        font-size: 36px;
+    }
+
+    #inicio > a {
+        font-size: 10px;
+    }
+
+    #destaques > h2 {
+        font-size: 26px;
+    }
+
+    #destaques article {
+        padding: 22px 18px;
+    }
+}
+
+
+img {
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+
+
+/* AJUSTE FINAL DO CABEÇALHO MOBILE */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .cabecalho .logo {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .cabecalho .logo img {
+        display: block;
+        width: 125px;
+        height: 65px;
+        object-fit: contain;
+    }
+
+    .cabecalho nav {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 17px;
+    }
+
+    .cabecalho nav a {
+        font-size: 12px;
+        padding: 5px 0;
+    }
+}

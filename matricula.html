@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Matrícula | Academia Fênix</title>
+
+    <link rel="stylesheet" href="css/matricula.css" />
+    <link rel="stylesheet" href="css/animacao.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="LOGO FÊNIX" />
+      </a>
+
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="planos.html">Planos</a>
+        <a href="modalidades.html">Modalidades</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </header>
+
+    <main class="pagina-matricula">
+      <section class="matricula-layout">
+        <div class="matricula-apresentacao">
+          <span class="etiqueta">ACADEMIA FÊNIX</span>
+
+          <h1>
+            CHEGOU A HORA DE
+            <strong>MUDAR DE NÍVEL.</strong>
+          </h1>
+
+          <p class="texto-apresentacao">
+            Sua transformação começa com uma decisão. Faça parte da Fênix e
+            venha construir sua melhor versão com a gente.
+          </p>
+
+          <div class="linha-vermelha"></div>
+
+          <div class="vantagens">
+            <div class="vantagem">
+              <span class="numero">01</span>
+              <div>
+                <h3>Escolha seu objetivo</h3>
+                <p>Encontre o plano ideal para você.</p>
+              </div>
+            </div>
+
+            <div class="vantagem">
+              <span class="numero">02</span>
+              <div>
+                <h3>Preencha seus dados</h3>
+                <p>Precisamos de algumas informações.</p>
+              </div>
+            </div>
+
+            <div class="vantagem">
+              <span class="numero">03</span>
+              <div>
+                <h3>Entre em contato</h3>
+                <p>Nossa equipe dará continuidade à sua matrícula.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="frase-final">
+            NÃO ESPERE A SEGUNDA-FEIRA.
+            <span>COMECE AGORA.</span>
+          </div>
+        </div>
+
+        <div class="formulario-card">
+          <div class="formulario-cabecalho">
+            <div>
+              <span class="subtitulo">SEU PRÓXIMO PASSO</span>
+              <h2>Faça sua matrícula</h2>
+              <p>Preencha o formulário abaixo.</p>
+            </div>
+
+            <div class="icone-matricula">F</div>
+          </div>
+
+          <form id="formMatricula">
+            <h3 class="titulo-campo">INFORMAÇÕES PESSOAIS</h3>
+
+            <div class="campo campo-completo">
+              <label for="nome">Nome completo</label>
+              <input
+                type="text"
+                id="nome"
+                placeholder="Digite seu nome completo"
+                required
+              />
+            </div>
+
+            <div class="grupo-campos">
+              <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="seuemail@email.com"
+                  required
+                />
+              </div>
+
+              <div class="campo">
+                <label for="telefone">WhatsApp</label>
+                <input
+                  type="tel"
+                  id="telefone"
+                  placeholder="(00) 00000-0000"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="grupo-campos">
+              <div class="campo">
+                <label for="nascimento">Nascimento</label>
+                <input type="date" id="nascimento" required />
+              </div>
+
+              <div class="campo">
+                <label for="horario">Horário preferido</label>
+
+                <select id="horario" required>
+                  <option value="">Selecione</option>
+                  <option value="Manhã">Manhã</option>
+                  <option value="Tarde">Tarde</option>
+                  <option value="Noite">Noite</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="divisor"></div>
+
+            <h3 class="titulo-campo">SEU PLANO</h3>
+
+            <div class="plano-card">
+              <div>
+                <span class="plano-legenda">PLANO SELECIONADO</span>
+
+                <h3 id="nomePlano">Nenhum plano selecionado</h3>
+
+                <p id="precoPlano">Escolha seu plano na página de planos.</p>
+              </div>
+
+              <div class="plano-icone">★</div>
+            </div>
+
+            <button type="submit" class="botao-enviar">
+              SOLICITAR MATRÍCULA
+              <span>→</span>
+            </button>
+
+            <p class="mensagem-privacidade">
+              Ao enviar, você autoriza nossa equipe a entrar em contato sobre
+              sua matrícula.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <h2>FÊNIX ACADÊMIA</h2>
+
+      <p>Maracanaú, Ceará</p>
+
+      <p>&copy; Todos os direitos reservados</p>
+    </footer>
+
+    <script src="js/matricula.js"></script>
+  </body>
+</html>

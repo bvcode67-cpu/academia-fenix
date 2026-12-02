@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fênix Acadêmia | Maracanaú</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/contato.css" />
+    <link rel="stylesheet" href="css/animacao.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="LOGO FÊNIX" />
+      </a>
+
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="planos.html">Planos</a>
+        <a href="modalidades.html">Modalidades</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="contato">
+        <h1>FALE CONOSCO</h1>
+        <p>Entre em contato com a Fênix Academia.</p>
+
+        <form id="formContato">
+          <label for="nome">Nome Completo</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Digite seu nome"
+            required
+          />
+
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="exemplo@email.com"
+            required
+          />
+
+          <label for="assunto">Assunto</label>
+          <select name="assunto" id="assunto">
+            <option value="">Selecione um assunto</option>
+            <option value="matricula">Matrícula</option>
+            <option value="planos">Planos e preços</option>
+            <option value="duvidas">Dúvidas</option>
+            <option value="outros">Outros</option>
+          </select>
+
+          <div class="plano-selecionado">
+            <span>PLANO SELECIONADO</span>
+            <strong id="planoEscolhido">Nenhum plano selecionado</strong>
+          </div>
+
+          <button type="submit">Enviar mensagem</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <h2>FÊNIX ACADÊMIA</h2>
+
+      <p>Maracanaú, Ceará</p>
+
+      <p>&copy; Todos os direitos reservados</p>
+    </footer>
+
+    <script src="js/contato.js"></script>
+  </body>
+</html>
