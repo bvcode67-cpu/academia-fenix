@@ -199,3 +199,106 @@ a {
 
 }
 
+
+
+/* AJUSTES GERAIS PARA TODAS AS PÁGINAS */
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img, video, iframe {
+    max-width: 100%;
+}
+
+a, button, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    header {
+        height: auto;
+        min-height: 0;
+        padding: 14px 5%;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header .logo img {
+        width: 145px;
+        height: 70px;
+        object-fit: contain;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    main, section {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 12px 4%;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    header .logo img {
+        width: 120px;
+        height: 58px;
+    }
+
+    header nav {
+        gap: 7px 14px;
+    }
+
+    header nav a {
+        font-size: 12px;
+        padding: 7px 2px;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+
+    button, .btn-plano, .botao-enviar, .botao-principal {
+        min-height: 44px;
+    }
+
+    footer {
+        padding: 28px 6%;
+    }
+}
+
+@media (max-width: 380px) {
+    header nav {
+        gap: 6px 10px;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+}
