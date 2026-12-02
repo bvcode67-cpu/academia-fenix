@@ -302,3 +302,24 @@ textarea:focus-visible {
         font-size: 11px;
     }
 }
+
+
+/* LOGO DO CABEÇALHO - TAMANHO AJUSTADO */
+@media (max-width: 600px) {
+    .cabecalho .logo img,
+    header .logo img {
+        width: 170px;
+        height: 85px;
+        max-width: 90vw;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 380px) {
+    .cabecalho .logo img,
+    header .logo img {
+        width: 155px;
+        height: 78px;
+        max-width: 90vw;
+    }
+}
