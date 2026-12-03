@@ -744,3 +744,11 @@ a {
         padding: 5px 0;
     }
 }
+
+
+/* CURSOR PERSONALIZADO - BRAÇO MUSCULOSO */
+@media (hover: hover) and (pointer: fine) {
+    html, body, body * {
+        cursor: url("cursor_braco.png") 8 8, auto;
+    }
+}
