@@ -1,16 +1,4 @@
 // ========================================
-// RECUPERAR PLANO ESCOLHIDO
-// ========================================
-
-const parametros = new URLSearchParams(window.location.search);
-const plano = parametros.get("plano");
-const planoEscolhido = document.getElementById("planoEscolhido");
-
-if (plano && planoEscolhido) {
-    planoEscolhido.textContent = plano;
-}
-
-// ========================================
 // ENVIAR CONTATO PELO WHATSAPP
 // ========================================
 
@@ -23,7 +11,6 @@ document.getElementById("formContato").addEventListener("submit", function(event
     const assuntoSelect = document.getElementById("assunto");
     const assunto = assuntoSelect.options[assuntoSelect.selectedIndex].text;
     const mensagemTexto = document.getElementById("mensagem").value.trim();
-    const planoTexto = plano || "Nenhum plano selecionado";
 
     const mensagem = `Olá! Gostaria de entrar em contato com a Academia Fênix.
 
@@ -31,7 +18,6 @@ Nome: ${nome}
 E-mail: ${email}
 WhatsApp: ${telefone}
 Assunto: ${assunto}
-Plano de interesse: ${planoTexto}
 
 Mensagem:
 ${mensagemTexto}`;
