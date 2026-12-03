@@ -1,4 +1,3 @@
-
 /* ========================================
    ANIMAÇÕES GLOBAIS - ACADEMIA FÊNIX
 ======================================== */
@@ -81,14 +80,20 @@ header {
 }
 
 /* ========================================
-   ACESSIBILIDADE
+   COMPATIBILIDADE E ACESSIBILIDADE
 ======================================== */
 
+/* Se o navegador ou sistema operacional estiver configurado
+   para reduzir movimentos, mantém todo o conteúdo visível. */
+
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    header,
+    .titulo-secao,
+    .card-modalidade,
+    .chamada-conteudo {
         animation: none !important;
         transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
