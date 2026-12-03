@@ -118,33 +118,19 @@ nav a:hover{
     overflow: hidden;
 
     background:
-        radial-gradient(
-            ellipse at 90% 50%,
-            rgba(227, 27, 35, 0.25),
-            transparent 55%
-        ),
         linear-gradient(
-            120deg,
-            #0b0b0b 45%,
-            #1a0809 100%
-        );
+            90deg,
+            rgba(0, 0, 0, 0.88) 0%,
+            rgba(0, 0, 0, 0.68) 48%,
+            rgba(0, 0, 0, 0.28) 100%
+        ),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85")
+        center 45% / cover no-repeat;
 }
 
 
 #inicio::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    width: 350px;
-    height: 350px;
-    right: -100px;
-    top: 100px;
-
-    border: 45px solid rgba(227, 27, 35, 0.12);
-    border-radius: 50%;
-
-    animation: pulsar 4s ease-in-out infinite;
+    content: none;
 }
 
 #inicio > p:first-child {
