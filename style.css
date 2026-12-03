@@ -189,7 +189,7 @@ nav a:hover{
     display: inline-block;
     margin-top: 25px;
     margin-right: 12px;
-    padding: 15px 23x;
+    padding: 15px 23px;
 
     border: 2px solid var(--vermelho);
     border-radius: 4px;
@@ -208,6 +208,10 @@ nav a:hover{
 #inicio > a:first-of-type{
     background-color: var(--cinza-escuro);
     color: var(--branco);
+}
+
+#inicio > a + a {
+    margin-top: 12px;
 }
 
 #inicio > a:hover {
@@ -469,6 +473,10 @@ footer p {
         width: fit-content;
         margin-right: 0;
         padding: 14px 17px;
+    }
+
+    #inicio > a + a {
+        margin-top: 12px;
     }
 
     #destaques {
